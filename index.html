@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>EMU HUB</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090909;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:24px 18px;
+ background:linear-gradient(135deg,#280000,#090909);
+ border-bottom:1px solid #641010;
+}
+.logo{font-size:30px;font-weight:900;color:#ff3030}
+.logo span{color:white}
+header p{color:#aaa;margin-bottom:0}
+main{padding:18px;max-width:1000px;margin:auto}
+.search{
+ width:100%;padding:15px;border-radius:12px;
+ background:#171717;border:1px solid #333;
+ color:white;font-size:16px;margin:15px 0;
+}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:15px}
+.tabs button{
+ background:#202020;color:white;border:1px solid #444;
+ padding:10px 15px;border-radius:20px;white-space:nowrap;
+}
+.tabs button.active{background:#d90000;border-color:#ff3333}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.card{
+ background:linear-gradient(145deg,#202020,#101010);
+ border:1px solid #333;border-radius:15px;
+ padding:17px;min-height:145px;
+}
+.icon{font-size:30px}
+.card h3{margin:10px 0 5px}
+.card p{color:#aaa;font-size:12px}
+.card button,.action{
+ background:#d60000;color:white;border:0;
+ padding:10px 15px;border-radius:9px;
+}
+.card button{width:100%}
+section{margin:25px 0}
+h2{font-size:19px}
+#detail{
+ display:none;background:#191919;padding:20px;
+ border:1px solid #a00;border-radius:15px;margin-top:20px
+}
+footer{text-align:center;color:#777;padding:30px;font-size:12px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">EMU <span>HUB</span></div>
+ <p>ALL-IN-ONE GAMING EMULATOR HUB</p>
+</header>
+
+<main>
+<section>
+ <h2>🎮 Emulator Center</h2>
+ <input class="search" id="search"
+ placeholder="ค้นหาเครื่องเล่นเกม..."
+ oninput="render()">
+ <div class="tabs" id="tabs">
+  <button class="active" onclick="filter('All',this)">ทั้งหมด</button>
+  <button onclick="filter('PlayStation',this)">PlayStation</button>
+  <button onclick="filter('Xbox',this)">Xbox</button>
+  <button onclick="filter('Nintendo',this)">Nintendo</button>
+  <button onclick="filter('Other',this)">อื่นๆ</button>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div id="detail">
+  <h2 id="detailName"></h2>
+  <p id="detailInfo"></p>
+  <button class="action" onclick="closeDetail()">ย้อนกลับ</button>
+ </div>
+</section>
+
+<section>
+ <h2>👤 Player Profile</h2>
+ <div class="card">
+  <div class="icon">👑</div>
+  <h3>EMU HUB PLAYER</h3>
+  <p>Welcome to your gaming world.</p>
+ </div>
+</section>
+</main>
+
+<footer>EMU HUB © 2026 | Gaming Hub</footer>
+
+<script>
+const systems=[
+ ["PS1","🎮","PlayStation","PlayStation 1"],
+ ["PS2","🎮","PlayStation","PlayStation 2"],
+ ["PS3","🎮","PlayStation","PlayStation 3"],
+ ["PS4","🎮","PlayStation","PlayStation 4"],
+ ["PSP","🎮","PlayStation","PlayStation Portable"],
+ ["PS Vita","🎮","PlayStation","PlayStation Vita"],
+ ["Xbox","🟩","Xbox","Original Xbox"],
+ ["Xbox 360","🟩","Xbox","Xbox 360"],
+ ["Nintendo DS","🔴","Nintendo","Nintendo DS"],
+ ["3DS","🔴","Nintendo","Nintendo 3DS"],
+ ["Switch","🔴","Nintendo","Nintendo Switch"],
+ ["Game Boy","🕹️","Nintendo","Game Boy"],
+ ["Arcade","👾","Other","Arcade Systems"],
+ ["Dreamcast","🌀","Other","Sega Dreamcast"]
+];
+let category="All";
+
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=systems.filter(s=>
+ (category==="All"||s[2]===category)&&
+ (s[0].toLowerCase().includes(q)||
+ s[3].toLowerCase().includes(q))
+ );
+ document.getElementById("grid").innerHTML=list.map(s=>`
+ <div class="card">
+ <div class="icon">${s[1]}</div>
+ <h3>${s[0]}</h3>
+ <p>${s[3]}</p>
+ <button onclick="openDetail('${s[0]}','${s[3]}')">
+ ดูรายละเอียด
+ </button>
+ </div>`).join("")||"<p>ไม่พบระบบที่ค้นหา</p>";
+}
+function filter(c,btn){
+ category=c;
+ document.querySelectorAll(".tabs button")
+ .forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ render();
+}
+function openDetail(name,info){
+ document.getElementById("detailName").textContent=name;
+ document.getElementById("detailInfo").textContent=
+ info+" — ระบบนี้ต้องใช้อีมูเลเตอร์ที่เข้ากันได้และไฟล์เกมที่คุณมีสิทธิ์ใช้งาน";
+ document.getElementById("detail").style.display="block";
+ document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+}
+function closeDetail(){
+ document.getElementById("detail").style.display="none";
+}
+render();
+</script>
+</body>
+</html>
